@@ -187,3 +187,29 @@ func NewCallbackAnswer(
 		CacheTime:       cacheTime,
 	}
 }
+
+func NewMessage(
+	chatID int64,
+	messageThreadID int,
+	text string,
+	parseMode string,
+	entities []MessageEntity,
+	linkPreviewOptions LinkPreviewOptions,
+	replyParameters ReplyParameters,
+	replyMarkup interface{},
+) *OutgoingMessage {
+	return &OutgoingMessage{
+		ChatID:             chatID,
+		MessageThreadID:    messageThreadID,
+		Text:               text,
+		ParseMode:          parseMode,
+		Entities:           entities,
+		LinkPreviewOptions: linkPreviewOptions,
+		ReplyParameters:    replyParameters,
+		ReplyMarkup:        replyMarkup,
+	}
+}
+
+func NewTextMessage(chatID int64, text string) *OutgoingMessage {
+	return NewMessage(chatID, 0, text, "", nil, LinkPreviewOptions{}, ReplyParameters{}, nil)
+}
